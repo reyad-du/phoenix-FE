@@ -59,7 +59,7 @@ export default function Home() {
         <h3 className="fw-bold mb-4 text-center">Submit a Custom PC Request</h3>
 
         {msg && (
-          <div className="text-danger text-center fw-bold mb-3">{msg}</div>
+          <div className="text-success text-center fw-bold mb-3">{msg}</div>
         )}
 
         <form onSubmit={handleSubmit}>
@@ -89,8 +89,15 @@ export default function Home() {
           </div>
           <div className="row">
             <div className="col-md-4 mb-3">
-              <label className="form-label fw-bold">Phone</label>
-              <input type="text" name="phone" className="form-control" />
+              <label className="form-label fw-bold">
+                Phone <span className="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                name="phone"
+                className="form-control"
+                required
+              />
             </div>
             <div className="col-md-4 mb-3">
               <label className="form-label fw-bold">
@@ -118,14 +125,13 @@ export default function Home() {
           </div>
           <div className="mb-4">
             <label className="form-label fw-bold">
-              Specifications & Details <span className="text-danger">*</span>
+              Specifications & Details
             </label>
             <textarea
               name="specs"
               className="form-control"
               rows="4"
               placeholder="Enter PC specifications and details here..."
-              required
             ></textarea>
           </div>
           <button type="submit" className="btn btn-danger w-100 fw-bold py-2">
